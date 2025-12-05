@@ -1,0 +1,19 @@
+
+api_version = "2025-07"
+
+[[extensions]]
+type = "ui_extension"
+name = "loyalty"
+uid = "87cfa4a6-fadf-6e34-8a71-bece8728084f08b7c4b6"
+handle = "loyalty"
+description = "A react POS UI extension"
+
+# module: file that contains your extension’s source code
+# target: location where your extension appears in POS
+[[extensions.targeting]]
+module = "./src/Tile.jsx"
+target = "pos.home.tile.render"
+
+[[extensions.targeting]]
+module = "./src/Modal.jsx"
+target = "pos.home.modal.render"
