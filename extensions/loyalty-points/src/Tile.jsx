@@ -4,10 +4,10 @@ import {
   reactExtension,
   useApi
 } from '@shopify/ui-extensions-react/point-of-sale'
+import { DISCOUNT_TITLE } from './useLoyaltyPoints'
 
 const SUBTITLE_DEFAULT = 'Look up customer points'
 const SUBTITLE_APPLIED = 'Loyalty discount applied'
-const DISCOUNT_TITLE = 'Loyalty Points Redemption'
 
 const TileComponent = () => {
   const api = useApi()

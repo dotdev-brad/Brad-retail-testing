@@ -4,7 +4,7 @@ import { useApi } from '@shopify/ui-extensions-react/point-of-sale'
 const API_BASE_URL = 'https://loyalty-api.example.com/v1'
 const API_KEY = 'LOYALTY_API_KEY_PLACEHOLDER'
 const POINTS_TO_DOLLARS = 0.01
-const DISCOUNT_TITLE = 'Loyalty Points Redemption'
+export const DISCOUNT_TITLE = 'Loyalty Points Redemption'
 
 const useLoyaltyPoints = () => {
   const api = useApi()
@@ -50,8 +50,7 @@ const useLoyaltyPoints = () => {
         {
           method: 'GET',
           headers: {
-            'Authorization': `Bearer ${API_KEY}`,
-            'Content-Type': 'application/json'
+            'Authorization': `Bearer ${API_KEY}`
           }
         }
       )
@@ -92,6 +91,7 @@ const useLoyaltyPoints = () => {
 
     setIsRedeeming(true)
     setError(null)
+    setRedeemed(false)
 
     try {
       const discountAmount = (points * POINTS_TO_DOLLARS).toFixed(2)
