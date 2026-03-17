@@ -1,0 +1,15 @@
+api_version = "2026-01"
+
+[[extensions]]
+type = "ui_extension"
+name = "loyalty-points"
+handle = "loyalty-points"
+description = "Look up customer loyalty points and apply as discount at POS"
+
+[[extensions.targeting]]
+module = "./src/Tile.jsx"
+target = "pos.home.tile.render"
+
+[[extensions.targeting]]
+module = "./src/Modal.jsx"
+target = "pos.home.modal.render"
