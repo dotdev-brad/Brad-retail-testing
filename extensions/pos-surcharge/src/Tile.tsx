@@ -1,6 +1,6 @@
 import React from 'react';
 import { reactExtension, useApi } from '@shopify/ui-extensions-react/point-of-sale';
-import { Tile } from '@shopify/ui-extensions/point-of-sale';
+import { Tile } from '@shopify/ui-extensions-react/point-of-sale';
 
 const TileComponent = () => {
   const api = useApi<'pos.home.tile.render'>();

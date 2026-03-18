@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
-import type { SurchargeMode, SurchargeResult, ValidationResult } from '../types';
+import type { SurchargeMode, ValidationResult } from '../types';
 
 const DEFAULT_PERCENTAGE = 1;
 const MAX_PERCENTAGE = 100;
@@ -86,15 +86,6 @@ export function useSurchargeCalculation(cartSubtotal: number) {
     }
   }, [mode, customValue]);
 
-  const result: SurchargeResult = useMemo(
-    () => ({
-      mode,
-      surchargeAmount,
-      label: surchargeLabel,
-    }),
-    [mode, surchargeAmount, surchargeLabel],
-  );
-
   const changeMode = useCallback((newMode: SurchargeMode) => {
     setMode(newMode);
     setCustomValue('');
@@ -113,7 +104,6 @@ export function useSurchargeCalculation(cartSubtotal: number) {
     validation,
     surchargeAmount,
     surchargeLabel,
-    result,
     reset,
   };
 }

@@ -25,11 +25,21 @@ const ModalComponent = () => {
   const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
 
   const cartSubtotal = useMemo(() => {
-    return parseFloat(cart.subtotal) || 0;
-  }, [cart.subtotal]);
+    const rawSubtotal = parseFloat(cart.subtotal) || 0;
+    const existingSurcharge = cart.lineItems.find(
+      (item) => item.properties[SURCHARGE_PROPERTY_KEY] === 'true',
+    );
+    const surchargeValue = existingSurcharge
+      ? (existingSurcharge.price ?? 0) * existingSurcharge.quantity
+      : 0;
+    return Math.max(0, rawSubtotal - surchargeValue);
+  }, [cart.subtotal, cart.lineItems]);
 
   const cartIsEmpty = useMemo(() => {
-    return cart.lineItems.length === 0;
+    const realItems = cart.lineItems.filter(
+      (item) => item.properties[SURCHARGE_PROPERTY_KEY] !== 'true',
+    );
+    return realItems.length === 0;
   }, [cart.lineItems]);
 
   const existingSurchargeUuid = useMemo(() => {
