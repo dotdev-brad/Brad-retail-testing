@@ -1,0 +1,7 @@
+{
+  "store_name": "DotCollective-Brad",
+  "pos_pin": "224331",
+  "location": "Shop location",
+  "avd_name": "POS_Test_Tablet",
+  "notes": "pos_pin can be left empty if the store does not use a PIN lock screen. location should match the exact text shown in the POS location picker."
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=$HOME/Library/Android/sdk/platform-tools:$PATH)",
+      "Bash(adb shell:*)",
+      "Bash(adb exec-out:*)",
+      "Bash(python3 -c \":*)"
+    ]
+  }
+}
