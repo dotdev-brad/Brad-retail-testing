@@ -1,0 +1,14 @@
+api_version = "2026-01"
+
+[[extensions]]
+name = "POS Surcharge"
+handle = "pos-surcharge"
+description = "Apply surcharge to cart"
+
+  [[extensions.targeting]]
+  module = "./src/Tile.tsx"
+  target = "pos.home.tile.render"
+
+  [[extensions.targeting]]
+  module = "./src/Modal.tsx"
+  target = "pos.home.modal.render"
